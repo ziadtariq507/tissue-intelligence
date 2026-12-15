@@ -94,6 +94,7 @@ function initCharts() {
       }
     });
   }
+
   const shipCtx = document.getElementById('shippingChart');
   if (shipCtx) {
     new Chart(shipCtx, {
@@ -112,6 +113,7 @@ function initCharts() {
       }
     });
   }
+
   const pulpDetail = document.getElementById('pulpDetailChart');
   if (pulpDetail) {
     new Chart(pulpDetail, {
@@ -131,6 +133,48 @@ function initCharts() {
           y: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } }
         }
       }
+    });
+  }
+
+  const energyCtx = document.getElementById('energyChart');
+  if (energyCtx) {
+    new Chart(energyCtx, {
+      type: 'line',
+      data: {
+        labels: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'],
+        datasets: [
+          { label: 'TTF Gas (DEMO)', data: [34, 33, 32, 33, 32, 31], borderColor: '#f59e0b', tension: 0.3 },
+          { label: 'UK Electricity (DEMO)', data: [78, 76, 75, 77, 74, 75], borderColor: '#3b82f6', tension: 0.3 }
+        ]
+      },
+      options: { responsive: true, plugins: { legend: { labels: { color: '#e8eef7' } } }, scales: { x: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } }, y: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } } } }
+    });
+  }
+
+  const shipDetail = document.getElementById('shippingDetailChart');
+  if (shipDetail) {
+    new Chart(shipDetail, {
+      type: 'bar',
+      data: {
+        labels: ['China→UK', 'Turkey→UK', 'Egypt→UK', 'Brazil→UK'],
+        datasets: [{ label: '40ft FCL USD (DEMO)', data: [1850, 1680, 1420, 2100], backgroundColor: '#2563eb' }]
+      },
+      options: { responsive: true, plugins: { legend: { labels: { color: '#e8eef7' } } }, scales: { x: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } }, y: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } } } }
+    });
+  }
+
+  const hist = document.getElementById('historicalChart');
+  if (hist) {
+    new Chart(hist, {
+      type: 'line',
+      data: {
+        labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        datasets: [
+          { label: 'BHKP (DEMO)', data: [510, 515, 520, 525, 530, 528], borderColor: '#3b82f6', tension: 0.3 },
+          { label: 'NBSK (DEMO)', data: [670, 675, 680, 685, 690, 692], borderColor: '#f59e0b', tension: 0.3 }
+        ]
+      },
+      options: { responsive: true, plugins: { legend: { labels: { color: '#e8eef7' } } }, scales: { x: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } }, y: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } } } }
     });
   }
 }
