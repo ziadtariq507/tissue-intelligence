@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TISSUE INTELLIGENCE – GLOBAL MARKET MONITOR</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-box">
+      <div class="login-logo">
+        <h1>TISSUE INTELLIGENCE</h1>
+        <p>GLOBAL MARKET MONITOR</p>
+      </div>
+      <h2>Sign In</h2>
+      <p class="login-subtitle">UK & European Tissue Manufacturing Platform</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="username" value="admin" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" value="admin123" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-primary login-btn">Sign In</button>
+        <div id="loginError" class="login-error"></div>
+      </form>
+      <p class="login-note">Default credentials: admin / admin123</p>
+    </div>
+  </div>
+
+  <div class="app-container" id="mainApp" style="display: none;">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h1>TISSUE INTELLIGENCE</h1>
+        <p>GLOBAL MARKET MONITOR</p>
+      </div>
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-section="dashboard">Dashboard</a>
+        <a href="#" class="nav-item" data-section="industry">Global Tissue Industry</a>
+        <a href="#" class="nav-item" data-section="competitors">Competitor Intelligence</a>
+        <a href="#" class="nav-item" data-section="prices">Tissue & Jumbo Prices</a>
+        <a href="#" class="nav-item" data-section="pulp">Pulp Price Tracker</a>
+        <a href="#" class="nav-item" data-section="energy">Energy Price Tracker</a>
+        <a href="#" class="nav-item" data-section="shipping">Shipping Rate Tracker</a>
+        <a href="#" class="nav-item" data-section="retail">Retail & Supermarket</a>
+        <a href="#" class="nav-item" data-section="opportunities">Customer Opportunities</a>
+        <a href="#" class="nav-item" data-section="uk-europe">UK & European Markets</a>
+        <a href="#" class="nav-item" data-section="trade">International Trade</a>
+        <a href="#" class="nav-item" data-section="technology">Technology & Investments</a>
+        <a href="#" class="nav-item" data-section="raw-materials">Raw Materials & Packaging</a>
+        <a href="#" class="nav-item" data-section="profitability">Profitability & Costs</a>
+        <a href="#" class="nav-item" data-section="news">Daily News & Reports</a>
+        <a href="#" class="nav-item" data-section="historical">Historical Trends</a>
+        <a href="#" class="nav-item" data-section="alerts">Alerts</a>
+        <a href="#" class="nav-item" data-section="assistant">AI Assistant</a>
+      </nav>
+      <div class="user-info">
+        <div class="avatar">TM</div>
+        <div>
+          <strong>Tissue Manufacturer</strong>
+          <span>UK & Europe</span>
+        </div>
+        <button onclick="logout()" style="margin-left:auto;background:none;border:none;color:#94a3b8;cursor:pointer;font-size:12px;">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="search-bar">
+          <input type="text" placeholder="Search markets, competitors, prices..." id="globalSearch">
+        </div>
+        <div class="header-actions">
+          <span class="status-badge">Live Monitoring</span>
+          <span class="date">Updated: 13 Dec 2026, 08:00 UK</span>
+        </div>
+      </header>
+
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="section active">
+        <div class="section-header">
+          <h2>Executive Dashboard</h2>
+          <p>Daily market intelligence for UK & European tissue manufacturing</p>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <h3>Pulp Cost Pressure</h3>
+            <div class="kpi-value">Monitor</div>
+            <div class="kpi-change neutral">BHKP / BEK / NBSK</div>
+          </div>
+          <div class="kpi-card">
+            <h3>Energy Costs</h3>
+            <div class="kpi-value">UK/EU</div>
+            <div class="kpi-change neutral">Gas & Electricity</div>
+          </div>
+          <div class="kpi-card">
+            <h3>Shipping Rates</h3>
+            <div class="kpi-value">Key Routes</div>
+            <div class="kpi-change neutral">Asia → UK/EU</div>
+          </div>
+          <div class="kpi-card">
+            <h3>Competitor Activity</h3>
+            <div class="kpi-value">Active</div>
+            <div class="kpi-change up">Capacity Watch</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card wide">
+            <h3>Daily Executive Summary</h3>
+            <div class="summary-content" id="execSummary">
+              <p class="demo-label">DEMONSTRATION PLACEHOLDER – Real data will be populated from daily automated reports</p>
+              <ul>
+                <li>Five most important developments for our business</li>
+                <li>Three biggest risks to margins and market position</li>
+                <li>Three commercial opportunities (customers, private label, exports)</li>
+                <li>Manufacturing cost movements (pulp, energy, shipping)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Business Opportunities & Early Warnings</h3>
+            <div id="opportunitiesList" class="list-content">
+              <p class="demo-label">DEMO</p>
+              <ul>
+                <li>Potential private-label opportunities</li>
+                <li>Import displacement chances</li>
+                <li>Competitor supply issues</li>
+                <li>Growing demand markets</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="card">
+            <h3>Pulp Price Trends (USD/t)</h3>
+            <canvas id="pulpChart"></canvas>
+            <p class="demo-label">Demonstration chart – replace with live data</p>
+          </div>
+          <div class="card">
+            <h3>Key Shipping Routes (USD)</h3>
+            <canvas id="shippingChart"></canvas>
+            <p class="demo-label">Demonstration chart</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Other sections will be dynamically shown -->
+      <section id="industry" class="section">
+        <div class="section-header"><h2>Global Tissue Industry</h2></div>
+        <div class="card"><p>Industry news, capacity changes, and major developments. Data sourced from daily reports.</p></div>
+      </section>
+
+      <section id="competitors" class="section">
+        <div class="section-header"><h2>Competitor Intelligence</h2></div>
+        <div class="card">
+          <div class="search-filter">
+            <input type="text" placeholder="Search manufacturers..." id="competitorSearch">
+          </div>
+          <table class="data-table" id="competitorTable">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Country</th>
+                <th>Products</th>
+                <th>Capacity Notes</th>
+                <th>Latest Developments</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="5" class="demo-label">Competitor database – populated from verified sources only. Demonstration structure.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="prices" class="section">
+        <div class="section-header"><h2>Tissue & Jumbo Roll Prices</h2></div>
+        <div class="card"><p>Jumbo rolls, parent reels, finished toilet paper, kitchen towels, facial tissues, napkins. UK/Europe focus. Actual quotations only.</p></div>
+      </section>
+
+      <section id="pulp" class="section">
+        <div class="section-header"><h2>Pulp Price Tracker</h2></div>
+        <div class="card">
+          <canvas id="pulpDetailChart"></canvas>
+          <p class="demo-label">Interactive pulp trends (BHKP, BEK, NBSK) – live data from daily reports</p>
+        </div>
+      </section>
+
+      <section id="energy" class="section">
+        <div class="section-header"><h2>Energy Price Tracker</h2></div>
+        <div class="card"><p>UK NBP, TTF, electricity wholesale prices impacting manufacturing costs.</p></div>
+      </section>
+
+      <section id="shipping" class="section">
+        <div class="section-header"><h2>Global Shipping Rate Tracker</h2></div>
+        <div class="card"><p>Port-to-port rates for key routes affecting raw material and finished goods logistics.</p></div>
+      </section>
+
+      <section id="retail" class="section">
+        <div class="section-header"><h2>Retail & Supermarket Intelligence</h2></div>
+        <div class="card"><p>Retail pricing, promotions, and private-label developments in UK & Europe.</p></div>
+      </section>
+
+      <section id="opportunities" class="section">
+        <div class="section-header"><h2>Customer & Sales Opportunities</h2></div>
+        <div class="card">
+          <h3>Business Development Pipeline</h3>
+          <div class="opportunity-list">
+            <div class="opportunity-item demo-label">Potential wholesalers, distributors, private-label buyers, tenders – add notes and track status</div>
+          </div>
+          <button class="btn-primary" onclick="alert('Note-taking and save functionality ready for implementation')">Add Opportunity</button>
+        </div>
+      </section>
+
+      <section id="uk-europe" class="section">
+        <div class="section-header"><h2>UK & European Market Intelligence</h2></div>
+        <div class="card"><p>Focused analysis on our core markets: pricing, demand, competitors, regulatory changes.</p></div>
+      </section>
+
+      <section id="trade" class="section">
+        <div class="section-header"><h2>International Trade & Import Competition</h2></div>
+        <div class="card"><p>Import volumes, emerging competitors, tariff changes, and displacement opportunities.</p></div>
+      </section>
+
+      <section id="technology" class="section">
+        <div class="section-header"><h2>Manufacturing Technology & Investments</h2></div>
+        <div class="card"><p>New machine orders, efficiency improvements, automation developments from Valmet, ANDRITZ, Toscotec, etc.</p></div>
+      </section>
+
+      <section id="raw-materials" class="section">
+        <div class="section-header"><h2>Raw Materials & Packaging</h2></div>
+        <div class="card"><p>Chemicals, recovered paper, cores, packaging materials affecting costs.</p></div>
+      </section>
+
+      <section id="profitability" class="section">
+        <div class="section-header"><h2>Profitability & Manufacturing Cost Intelligence</h2></div>
+        <div class="card"><p>Cost stack analysis, margin pressure points, and efficiency opportunities for our product range.</p></div>
+      </section>
+
+      <section id="news" class="section">
+        <div class="section-header"><h2>Daily News & Industry Reports</h2></div>
+        <div class="card">
+          <p>Integrated with your automated daily reports (Pulp, Energy, Tissue, CEO Intelligence, Shipping).</p>
+          <div class="report-list">
+            <div class="report-item">CEO Daily Tissue Manufacturing Market Intelligence – 08:00</div>
+            <div class="report-item">Global Tissue Paper Industry Report – 08:00</div>
+            <div class="report-item">Pulp Market Intelligence – 08:00</div>
+            <div class="report-item">Energy Price Report – 08:00</div>
+            <div class="report-item">Shipping Rates Report – 10:00</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="historical" class="section">
+        <div class="section-header"><h2>Historical Data & Market Trends</h2></div>
+        <div class="card"><p>Long-term price and capacity trends for strategic planning. 3m / 6m / 12m views.</p></div>
+      </section>
+
+      <section id="alerts" class="section">
+        <div class="section-header"><h2>Alert System</h2></div>
+        <div class="card">
+          <div class="alert-item warning">Significant pulp price movement (threshold configurable)</div>
+          <div class="alert-item info">New competitor capacity announcement</div>
+          <div class="alert-item success">Potential customer opportunity identified</div>
+        </div>
+      </section>
+
+      <section id="assistant" class="section">
+        <div class="section-header"><h2>AI Intelligence Assistant</h2></div>
+        <div class="card assistant-card">
+          <div class="chat-window" id="chatWindow">
+            <div class="message system">Ask about today's developments, competitors, pulp prices, UK market, opportunities, or margin pressures. Answers based on platform data with sources.</div>
+          </div>
+          <div class="chat-input">
+            <input type="text" id="assistantInput" placeholder="What happened in the tissue industry today?">
+            <button onclick="sendAssistantMessage()">Ask</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
