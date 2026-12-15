@@ -9,38 +9,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Login Screen -->
-  <div id="loginScreen" class="login-screen">
+  <div id="loginScreen" class="login-screen" style="display:none;">
     <div class="login-box">
-      <div class="login-logo">
-        <h1>TISSUE INTELLIGENCE</h1>
-        <p>GLOBAL MARKET MONITOR</p>
-      </div>
+      <div class="login-logo"><h1>TISSUE INTELLIGENCE</h1><p>GLOBAL MARKET MONITOR</p></div>
       <h2>Sign In</h2>
       <p class="login-subtitle">UK & European Tissue Manufacturing Platform</p>
       <form id="loginForm">
-        <div class="form-group">
-          <label>Username</label>
-          <input type="text" id="username" value="admin" required autocomplete="username">
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="password" value="admin123" required autocomplete="current-password">
-        </div>
+        <div class="form-group"><label>Username</label><input type="text" id="username" value="admin" required></div>
+        <div class="form-group"><label>Password</label><input type="password" id="password" value="admin123" required></div>
         <button type="submit" class="btn-primary login-btn">Sign In</button>
         <div id="loginError" class="login-error"></div>
       </form>
-      <p class="login-note">Default credentials: admin / admin123</p>
     </div>
   </div>
 
-  <div class="app-container" id="mainApp" style="display: none;">
-    <!-- Sidebar -->
+  <div class="app-container" id="mainApp">
     <aside class="sidebar">
-      <div class="logo">
-        <h1>TISSUE INTELLIGENCE</h1>
-        <p>GLOBAL MARKET MONITOR</p>
-      </div>
+      <div class="logo"><h1>TISSUE INTELLIGENCE</h1><p>GLOBAL MARKET MONITOR</p></div>
       <nav class="nav-menu">
         <a href="#" class="nav-item active" data-section="dashboard">Dashboard</a>
         <a href="#" class="nav-item" data-section="industry">Global Tissue Industry</a>
@@ -63,60 +48,32 @@
       </nav>
       <div class="user-info">
         <div class="avatar">TM</div>
-        <div>
-          <strong>Tissue Manufacturer</strong>
-          <span>UK & Europe</span>
-        </div>
-        <button onclick="logout()" style="margin-left:auto;background:none;border:none;color:#94a3b8;cursor:pointer;font-size:12px;">Logout</button>
+        <div><strong>Tissue Manufacturer</strong><span>UK & Europe</span></div>
+        <button onclick="logout()" style="margin-left:auto;background:none;border:none;color:#9db0c9;cursor:pointer;font-size:12px;">Logout</button>
       </div>
     </aside>
 
-    <!-- Main Content -->
     <main class="main-content">
       <header class="top-bar">
-        <div class="search-bar">
-          <input type="text" placeholder="Search markets, competitors, prices..." id="globalSearch">
-        </div>
+        <div class="search-bar"><input type="text" placeholder="Search markets, competitors, prices..." id="globalSearch"></div>
         <div class="header-actions">
           <span class="status-badge">Live Monitoring</span>
-          <span class="date">Updated: 13 Dec 2026, 08:00 UK</span>
+          <span class="date">Updated: 15 Dec 2026</span>
         </div>
       </header>
 
-      <!-- Dashboard Section -->
       <section id="dashboard" class="section active">
-        <div class="section-header">
-          <h2>Executive Dashboard</h2>
-          <p>Daily market intelligence for UK & European tissue manufacturing</p>
-        </div>
+        <div class="section-header"><h2>Executive Dashboard</h2><p>Daily market intelligence for UK & European tissue manufacturing</p></div>
         <div class="kpi-grid">
-          <div class="kpi-card">
-            <h3>Pulp Cost Pressure</h3>
-            <div class="kpi-value">Monitor</div>
-            <div class="kpi-change neutral">BHKP / BEK / NBSK</div>
-          </div>
-          <div class="kpi-card">
-            <h3>Energy Costs</h3>
-            <div class="kpi-value">UK/EU</div>
-            <div class="kpi-change neutral">Gas & Electricity</div>
-          </div>
-          <div class="kpi-card">
-            <h3>Shipping Rates</h3>
-            <div class="kpi-value">Key Routes</div>
-            <div class="kpi-change neutral">Asia → UK/EU</div>
-          </div>
-          <div class="kpi-card">
-            <h3>Competitor Activity</h3>
-            <div class="kpi-value">Active</div>
-            <div class="kpi-change up">Capacity Watch</div>
-          </div>
+          <div class="kpi-card"><h3>Pulp Cost Pressure</h3><div class="kpi-value">Monitor</div><div class="kpi-change neutral">BHKP / BEK / NBSK</div></div>
+          <div class="kpi-card"><h3>Energy Costs</h3><div class="kpi-value">UK/EU</div><div class="kpi-change neutral">Gas & Electricity</div></div>
+          <div class="kpi-card"><h3>Shipping Rates</h3><div class="kpi-value">Key Routes</div><div class="kpi-change neutral">Asia → UK/EU</div></div>
+          <div class="kpi-card"><h3>Competitor Activity</h3><div class="kpi-value">Active</div><div class="kpi-change up">Capacity Watch</div></div>
         </div>
-
         <div class="dashboard-grid">
-          <div class="card wide">
-            <h3>Daily Executive Summary</h3>
-            <div class="summary-content" id="execSummary">
-              <p class="demo-label">DEMONSTRATION PLACEHOLDER – Real data will be populated from daily automated reports</p>
+          <div class="card"><h3>Daily Executive Summary</h3>
+            <div class="summary-content">
+              <span class="demo-label">DEMONSTRATION – Live data from daily reports</span>
               <ul>
                 <li>Five most important developments for our business</li>
                 <li>Three biggest risks to margins and market position</li>
@@ -125,150 +82,146 @@
               </ul>
             </div>
           </div>
-          <div class="card">
-            <h3>Business Opportunities & Early Warnings</h3>
-            <div id="opportunitiesList" class="list-content">
-              <p class="demo-label">DEMO</p>
-              <ul>
-                <li>Potential private-label opportunities</li>
-                <li>Import displacement chances</li>
-                <li>Competitor supply issues</li>
-                <li>Growing demand markets</li>
-              </ul>
-            </div>
+          <div class="card"><h3>Business Opportunities & Early Warnings</h3>
+            <span class="demo-label">DEMO</span>
+            <ul>
+              <li>Potential private-label opportunities in UK retail</li>
+              <li>Import displacement chances from Turkey/Egypt</li>
+              <li>Competitor supply issues in Southern Europe</li>
+              <li>Growing demand in professional hygiene segment</li>
+            </ul>
           </div>
         </div>
-
         <div class="charts-row">
-          <div class="card">
-            <h3>Pulp Price Trends (USD/t)</h3>
-            <canvas id="pulpChart"></canvas>
-            <p class="demo-label">Demonstration chart – replace with live data</p>
-          </div>
-          <div class="card">
-            <h3>Key Shipping Routes (USD)</h3>
-            <canvas id="shippingChart"></canvas>
-            <p class="demo-label">Demonstration chart</p>
-          </div>
+          <div class="card"><h3>Pulp Price Trends (USD/t)</h3><canvas id="pulpChart"></canvas><span class="demo-label">Demonstration chart</span></div>
+          <div class="card"><h3>Key Shipping Routes (USD)</h3><canvas id="shippingChart"></canvas><span class="demo-label">Demonstration chart</span></div>
         </div>
       </section>
 
-      <!-- Other sections will be dynamically shown -->
       <section id="industry" class="section">
-        <div class="section-header"><h2>Global Tissue Industry</h2></div>
-        <div class="card"><p>Industry news, capacity changes, and major developments. Data sourced from daily reports.</p></div>
+        <div class="section-header"><h2>Global Tissue Industry</h2><p>Latest developments and capacity changes</p></div>
+        <div class="card">
+          <span class="demo-label">DEMO DATA – Replace with live reports</span>
+          <div class="news-item"><strong>Europe:</strong> Sofidel announces capacity optimisation in Italy and Spain.</div>
+          <div class="news-item"><strong>Turkey:</strong> Hayat Kimya continues expansion of tissue capacity for export.</div>
+          <div class="news-item"><strong>China:</strong> APP and Vinda report stable domestic demand with export focus.</div>
+          <div class="news-item"><strong>UK:</strong> Private-label share remains high; retailers reviewing contracts.</div>
+        </div>
       </section>
 
       <section id="competitors" class="section">
         <div class="section-header"><h2>Competitor Intelligence</h2></div>
         <div class="card">
-          <div class="search-filter">
-            <input type="text" placeholder="Search manufacturers..." id="competitorSearch">
-          </div>
-          <table class="data-table" id="competitorTable">
-            <thead>
-              <tr>
-                <th>Company</th>
-                <th>Country</th>
-                <th>Products</th>
-                <th>Capacity Notes</th>
-                <th>Latest Developments</th>
-              </tr>
-            </thead>
+          <input type="text" placeholder="Search manufacturers..." id="competitorSearch" style="margin-bottom:16px; padding:11px 14px; border-radius:8px; background:#0b1c30; border:1px solid #2a4060; color:white; width:100%; max-width:400px;">
+          <table class="data-table">
+            <thead><tr><th>Company</th><th>Country</th><th>Products</th><th>Latest Notes</th></tr></thead>
             <tbody>
-              <tr><td colspan="5" class="demo-label">Competitor database – populated from verified sources only. Demonstration structure.</td></tr>
+              <tr><td>Essity</td><td>Sweden / Europe</td><td>Toilet, towels, professional</td><td>Focus on premium and sustainability</td></tr>
+              <tr><td>Kimberly-Clark</td><td>USA / Global</td><td>Branded & private label</td><td>European optimisation ongoing</td></tr>
+              <tr><td>Sofidel</td><td>Italy</td><td>Toilet, kitchen, professional</td><td>Capacity adjustments in Southern Europe</td></tr>
+              <tr><td>WEPA</td><td>Germany</td><td>Private label focus</td><td>Strong in German & UK retail</td></tr>
+              <tr><td>Georgia-Pacific</td><td>USA</td><td>Away-from-home & consumer</td><td>Limited European presence</td></tr>
+              <tr><td>APP / Vinda</td><td>China / Asia</td><td>Full range</td><td>Export growth to Europe/UK</td></tr>
             </tbody>
           </table>
+          <span class="demo-label">DEMO – Real competitor data from daily reports</span>
         </div>
       </section>
 
       <section id="prices" class="section">
         <div class="section-header"><h2>Tissue & Jumbo Roll Prices</h2></div>
-        <div class="card"><p>Jumbo rolls, parent reels, finished toilet paper, kitchen towels, facial tissues, napkins. UK/Europe focus. Actual quotations only.</p></div>
+        <div class="card">
+          <span class="demo-label">DEMO PRICES – Actual quotations will replace these</span>
+          <table class="data-table">
+            <thead><tr><th>Product</th><th>Market</th><th>Grade</th><th>Indicative Price</th></tr></thead>
+            <tbody>
+              <tr><td>Jumbo Rolls</td><td>Europe</td><td>Virgin</td><td>€1,150 – 1,280 / t</td></tr>
+              <tr><td>Parent Reels</td><td>UK</td><td>Recycled</td><td>£980 – 1,100 / t</td></tr>
+              <tr><td>Finished Toilet</td><td>UK Retail</td><td>Private Label</td><td>Competitive</td></tr>
+              <tr><td>Kitchen Towels</td><td>Europe</td><td>Mixed</td><td>Stable</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="pulp" class="section">
         <div class="section-header"><h2>Pulp Price Tracker</h2></div>
-        <div class="card">
-          <canvas id="pulpDetailChart"></canvas>
-          <p class="demo-label">Interactive pulp trends (BHKP, BEK, NBSK) – live data from daily reports</p>
-        </div>
+        <div class="card"><canvas id="pulpDetailChart"></canvas><span class="demo-label">BHKP, BEK, NBSK trends – live data from daily pulp report</span></div>
       </section>
 
       <section id="energy" class="section">
         <div class="section-header"><h2>Energy Price Tracker</h2></div>
-        <div class="card"><p>UK NBP, TTF, electricity wholesale prices impacting manufacturing costs.</p></div>
+        <div class="card"><span class="demo-label">DEMO</span><p>UK NBP, European TTF, wholesale electricity prices impacting manufacturing margins. Updated from daily energy report.</p></div>
       </section>
 
       <section id="shipping" class="section">
         <div class="section-header"><h2>Global Shipping Rate Tracker</h2></div>
-        <div class="card"><p>Port-to-port rates for key routes affecting raw material and finished goods logistics.</p></div>
+        <div class="card"><span class="demo-label">DEMO</span><p>Port-to-port rates for China→UK, Turkey→UK, Egypt→UK, Brazil→UK and other key routes. From daily shipping report.</p></div>
       </section>
 
       <section id="retail" class="section">
         <div class="section-header"><h2>Retail & Supermarket Intelligence</h2></div>
-        <div class="card"><p>Retail pricing, promotions, and private-label developments in UK & Europe.</p></div>
+        <div class="card"><span class="demo-label">DEMO</span><p>UK and European retail pricing, promotions, and private-label tender activity for toilet rolls, kitchen towels, facial tissues and napkins.</p></div>
       </section>
 
       <section id="opportunities" class="section">
         <div class="section-header"><h2>Customer & Sales Opportunities</h2></div>
         <div class="card">
           <h3>Business Development Pipeline</h3>
-          <div class="opportunity-list">
-            <div class="opportunity-item demo-label">Potential wholesalers, distributors, private-label buyers, tenders – add notes and track status</div>
-          </div>
-          <button class="btn-primary" onclick="alert('Note-taking and save functionality ready for implementation')">Add Opportunity</button>
+          <div class="opportunity-item"><strong>Private-label tender</strong> – Major UK retailer reviewing tissue contracts (DEMO)</div>
+          <div class="opportunity-item"><strong>Distributor</strong> – Professional hygiene wholesaler in Germany seeking reliable supply</div>
+          <div class="opportunity-item"><strong>Export</strong> – Growing demand in professional segment in Netherlands & Belgium</div>
+          <button class="btn-primary">Add Opportunity</button>
+          <span class="demo-label">DEMO – Add real opportunities and notes</span>
         </div>
       </section>
 
       <section id="uk-europe" class="section">
         <div class="section-header"><h2>UK & European Market Intelligence</h2></div>
-        <div class="card"><p>Focused analysis on our core markets: pricing, demand, competitors, regulatory changes.</p></div>
+        <div class="card"><p>Focused analysis on core markets: pricing pressure, private-label share, competitor moves, and regulatory changes affecting UK and European tissue manufacturers.</p><span class="demo-label">DEMO</span></div>
       </section>
 
       <section id="trade" class="section">
         <div class="section-header"><h2>International Trade & Import Competition</h2></div>
-        <div class="card"><p>Import volumes, emerging competitors, tariff changes, and displacement opportunities.</p></div>
+        <div class="card"><p>Import volumes from Turkey, Egypt, China and other origins into the UK and EU. Opportunities to displace imports with local production.</p><span class="demo-label">DEMO</span></div>
       </section>
 
       <section id="technology" class="section">
         <div class="section-header"><h2>Manufacturing Technology & Investments</h2></div>
-        <div class="card"><p>New machine orders, efficiency improvements, automation developments from Valmet, ANDRITZ, Toscotec, etc.</p></div>
+        <div class="card"><p>New tissue machine orders (Valmet, ANDRITZ, Toscotec), efficiency upgrades, and capacity investments across Europe and key export origins.</p><span class="demo-label">DEMO</span></div>
       </section>
 
       <section id="raw-materials" class="section">
         <div class="section-header"><h2>Raw Materials & Packaging</h2></div>
-        <div class="card"><p>Chemicals, recovered paper, cores, packaging materials affecting costs.</p></div>
+        <div class="card"><p>Pulp, recovered paper, chemicals, cores, and packaging cost trends and their impact on tissue manufacturing margins.</p><span class="demo-label">DEMO</span></div>
       </section>
 
       <section id="profitability" class="section">
         <div class="section-header"><h2>Profitability & Manufacturing Cost Intelligence</h2></div>
-        <div class="card"><p>Cost stack analysis, margin pressure points, and efficiency opportunities for our product range.</p></div>
+        <div class="card"><p>Cost stack analysis for toilet rolls, kitchen towels and professional products. Margin pressure from pulp, energy and logistics.</p><span class="demo-label">DEMO</span></div>
       </section>
 
       <section id="news" class="section">
         <div class="section-header"><h2>Daily News & Industry Reports</h2></div>
         <div class="card">
-          <p>Integrated with your automated daily reports (Pulp, Energy, Tissue, CEO Intelligence, Shipping).</p>
-          <div class="report-list">
-            <div class="report-item">CEO Daily Tissue Manufacturing Market Intelligence – 08:00</div>
-            <div class="report-item">Global Tissue Paper Industry Report – 08:00</div>
-            <div class="report-item">Pulp Market Intelligence – 08:00</div>
-            <div class="report-item">Energy Price Report – 08:00</div>
-            <div class="report-item">Shipping Rates Report – 10:00</div>
-          </div>
+          <div class="report-item">CEO Daily Tissue Manufacturing Market Intelligence – 08:00 UK</div>
+          <div class="report-item">Global Tissue Paper Industry Report – 08:00 UK</div>
+          <div class="report-item">Pulp Market Intelligence – 08:00 UK</div>
+          <div class="report-item">Energy Price Report – 08:00 UK</div>
+          <div class="report-item">Shipping Rates Report – 10:00 UK</div>
+          <span class="demo-label">Linked to your automated daily reports</span>
         </div>
       </section>
 
       <section id="historical" class="section">
         <div class="section-header"><h2>Historical Data & Market Trends</h2></div>
-        <div class="card"><p>Long-term price and capacity trends for strategic planning. 3m / 6m / 12m views.</p></div>
+        <div class="card"><p>3-month, 6-month and 12-month views of pulp, energy, shipping and tissue prices for strategic planning.</p><span class="demo-label">DEMO</span></div>
       </section>
 
       <section id="alerts" class="section">
         <div class="section-header"><h2>Alert System</h2></div>
         <div class="card">
-          <div class="alert-item warning">Significant pulp price movement (threshold configurable)</div>
+          <div class="alert-item warning">Significant pulp price movement threshold (configurable)</div>
           <div class="alert-item info">New competitor capacity announcement</div>
           <div class="alert-item success">Potential customer opportunity identified</div>
         </div>
@@ -277,18 +230,17 @@
       <section id="assistant" class="section">
         <div class="section-header"><h2>AI Intelligence Assistant</h2></div>
         <div class="card assistant-card">
-          <div class="chat-window" id="chatWindow">
-            <div class="message system">Ask about today's developments, competitors, pulp prices, UK market, opportunities, or margin pressures. Answers based on platform data with sources.</div>
+          <div class="chat-window" id="chatWindow" style="height:360px; overflow-y:auto; background:#0b1c30; border-radius:10px; padding:16px; margin-bottom:16px;">
+            <div class="message system">Ask about today's developments, competitors, pulp prices, UK market, opportunities, or margin pressures.</div>
           </div>
-          <div class="chat-input">
-            <input type="text" id="assistantInput" placeholder="What happened in the tissue industry today?">
-            <button onclick="sendAssistantMessage()">Ask</button>
+          <div class="chat-input" style="display:flex; gap:8px;">
+            <input type="text" id="assistantInput" placeholder="What happened in the tissue industry today?" style="flex:1; padding:12px; border-radius:8px; background:#0b1c30; border:1px solid #2a4060; color:white;">
+            <button onclick="sendAssistantMessage()" class="btn-primary" style="margin:0;">Ask</button>
           </div>
         </div>
       </section>
     </main>
   </div>
-
   <script src="app.js"></script>
 </body>
 </html>
