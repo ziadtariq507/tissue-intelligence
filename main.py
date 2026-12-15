@@ -5,6 +5,8 @@ Role-based access: admin / employee
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 from jose import JWTError, jwt
 from passlib.context import CryptContext
@@ -14,21 +16,28 @@ import os
 
 from models import SessionLocal, User, init_db, PulpPrice, EnergyPrice, ShippingRate, Competitor, Opportunity, DailyReport, Alert, ActivityLog
 
-# Security config - in production, use environment variables
 SECRET_KEY = os.getenv("SECRET_KEY", "tissue-intelligence-dev-key-change-in-production-2026")
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 8  # 8 hours
+ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 8
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
-import os
+app = FastAPI(
+    title="Tissue Intelligence API",
+    description="Private business intelligence platform for UK/European tissue manufacturing",
+    version="1.0.0"
+)
 
-# ... existing code up to app definition ...
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-# Serve frontend static files
+# Serve frontend
 app.mount("/static", StaticFiles(directory="."), name="static")
 
 @app.get("/")
@@ -42,14 +51,6 @@ async def serve_css():
 @app.get("/app.js")
 async def serve_js():
     return FileResponse("app.js")
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # Restrict in production
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 def get_db():
     db = SessionLocal()
@@ -88,15 +89,9 @@ async def get_current_user(token: str = Depends(oauth2_scheme), db: Session = De
         raise credentials_exception
     return user
 
-def require_admin(current_user: User = Depends(get_current_user)):
-    if current_user.role != "admin":
-        raise HTTPException(status_code=403, detail="Admin access required")
-    return current_user
-
 @app.on_event("startup")
 def startup():
     init_db()
-    # Create default admin if none exists
     db = SessionLocal()
     if not db.query(User).filter(User.username == "admin").first():
         admin = User(
@@ -121,7 +116,6 @@ async def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = 
     user.last_login = datetime.utcnow()
     db.commit()
     access_token = create_access_token(data={"sub": user.username, "role": user.role})
-    # Log activity
     log = ActivityLog(user_id=user.id, action="login", details="Successful login")
     db.add(log)
     db.commit()
@@ -138,13 +132,11 @@ async def read_users_me(current_user: User = Depends(get_current_user)):
 
 @app.get("/health")
 def health():
-    return {"status": "healthy", "platform": "Tissue Intelligence", "version": "1.0.0"}
+    return {"status": "healthy", "platform": "Tissue Intelligence"}
 
-# Data endpoints (protected)
 @app.get("/api/pulp-prices")
 async def get_pulp_prices(skip: int = 0, limit: int = 100, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    prices = db.query(PulpPrice).order_by(PulpPrice.quote_date.desc()).offset(skip).limit(limit).all()
-    return prices
+    return db.query(PulpPrice).order_by(PulpPrice.quote_date.desc()).offset(skip).limit(limit).all()
 
 @app.get("/api/competitors")
 async def get_competitors(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
@@ -153,14 +145,6 @@ async def get_competitors(current_user: User = Depends(get_current_user), db: Se
 @app.get("/api/opportunities")
 async def get_opportunities(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     return db.query(Opportunity).order_by(Opportunity.created_at.desc()).all()
-
-@app.post("/api/opportunities")
-async def create_opportunity(title: str, type: str, country: str, description: str, company: str = None, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    opp = Opportunity(title=title, type=type, country=country, description=description, company=company, created_by=current_user.id)
-    db.add(opp)
-    db.commit()
-    db.refresh(opp)
-    return opp
 
 @app.get("/api/alerts")
 async def get_alerts(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
@@ -174,15 +158,7 @@ async def get_reports(report_type: str = None, current_user: User = Depends(get_
     return query.order_by(DailyReport.report_date.desc()).limit(30).all()
 
 @app.post("/api/upload-report")
-async def upload_report(
-    report_type: str,
-    content: str,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db)
-):
-    """Simple endpoint to upload a daily report text and store it.
-    report_type: pulp, energy, shipping, tissue, ceo
-    """
+async def upload_report(report_type: str, content: str, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     from ingest import (
         ingest_pulp_report, ingest_energy_report, ingest_shipping_report,
         ingest_tissue_report, ingest_ceo_report
