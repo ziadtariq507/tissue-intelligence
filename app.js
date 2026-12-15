@@ -1,12 +1,13 @@
-// Authentication
 const API_BASE = window.location.origin;
 let authToken = localStorage.getItem("tissue_token");
 
 function showApp() {
   document.getElementById("loginScreen").style.display = "none";
   document.getElementById("mainApp").style.display = "flex";
-  document.querySelector(".user-info strong").textContent = localStorage.getItem("tissue_username") || "User";
-  document.querySelector(".user-info span").textContent = localStorage.getItem("tissue_role") || "employee";
+  const nameEl = document.querySelector(".user-info strong");
+  const roleEl = document.querySelector(".user-info span");
+  if (nameEl) nameEl.textContent = localStorage.getItem("tissue_username") || "User";
+  if (roleEl) roleEl.textContent = localStorage.getItem("tissue_role") || "employee";
 }
 
 function showLogin() {
@@ -18,12 +19,8 @@ async function login(username, password) {
   const formData = new FormData();
   formData.append("username", username);
   formData.append("password", password);
-
   try {
-    const res = await fetch(`${API_BASE}/token`, {
-      method: "POST",
-      body: formData
-    });
+    const res = await fetch(`${API_BASE}/token`, { method: "POST", body: formData });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
       throw new Error(err.detail || "Login failed");
@@ -36,7 +33,7 @@ async function login(username, password) {
     showApp();
     return true;
   } catch (e) {
-    document.getElementById("loginError").textContent = e.message || "Cannot connect to server. Is the backend running on port 8000?";
+    document.getElementById("loginError").textContent = e.message || "Cannot connect to server.";
     return false;
   }
 }
@@ -49,14 +46,12 @@ document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
   await login(username, password);
 });
 
-// Check existing session
 if (authToken) {
   showApp();
 } else {
   showLogin();
 }
 
-// Logout helper (can be called from UI)
 function logout() {
   localStorage.removeItem("tissue_token");
   localStorage.removeItem("tissue_username");
@@ -65,7 +60,6 @@ function logout() {
   showLogin();
 }
 
-// Navigation
 document.querySelectorAll('.nav-item').forEach(item => {
   item.addEventListener('click', (e) => {
     e.preventDefault();
@@ -77,9 +71,7 @@ document.querySelectorAll('.nav-item').forEach(item => {
   });
 });
 
-// Demo charts (clearly labeled as demonstration)
 function initCharts() {
-  // Pulp Chart
   const pulpCtx = document.getElementById('pulpChart');
   if (pulpCtx) {
     new Chart(pulpCtx, {
@@ -94,40 +86,32 @@ function initCharts() {
       },
       options: {
         responsive: true,
-        plugins: { legend: { labels: { color: '#e2e8f0' } } },
+        plugins: { legend: { labels: { color: '#e8eef7' } } },
         scales: {
-          x: { ticks: { color: '#94a3b8' }, grid: { color: '#2d3f57' } },
-          y: { ticks: { color: '#94a3b8' }, grid: { color: '#2d3f57' } }
+          x: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } },
+          y: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } }
         }
       }
     });
   }
-
-  // Shipping Chart
   const shipCtx = document.getElementById('shippingChart');
   if (shipCtx) {
     new Chart(shipCtx, {
       type: 'bar',
       data: {
         labels: ['China→UK', 'Egypt→UK', 'Turkey→UK', 'Brazil→UK'],
-        datasets: [{
-          label: '40ft FCL (DEMO USD)',
-          data: [1850, 1420, 1680, 2100],
-          backgroundColor: '#3b82f6'
-        }]
+        datasets: [{ label: '40ft FCL (DEMO USD)', data: [1850, 1420, 1680, 2100], backgroundColor: '#2563eb' }]
       },
       options: {
         responsive: true,
-        plugins: { legend: { labels: { color: '#e2e8f0' } } },
+        plugins: { legend: { labels: { color: '#e8eef7' } } },
         scales: {
-          x: { ticks: { color: '#94a3b8' }, grid: { color: '#2d3f57' } },
-          y: { ticks: { color: '#94a3b8' }, grid: { color: '#2d3f57' } }
+          x: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } },
+          y: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } }
         }
       }
     });
   }
-
-  // Detail pulp chart if present
   const pulpDetail = document.getElementById('pulpDetailChart');
   if (pulpDetail) {
     new Chart(pulpDetail, {
@@ -141,52 +125,39 @@ function initCharts() {
       },
       options: {
         responsive: true,
-        plugins: { legend: { labels: { color: '#e2e8f0' } } },
+        plugins: { legend: { labels: { color: '#e8eef7' } } },
         scales: {
-          x: { ticks: { color: '#94a3b8' }, grid: { color: '#2d3f57' } },
-          y: { ticks: { color: '#94a3b8' }, grid: { color: '#2d3f57' } }
+          x: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } },
+          y: { ticks: { color: '#9db0c9' }, grid: { color: '#2a4060' } }
         }
       }
     });
   }
 }
 
-// AI Assistant demo
 function sendAssistantMessage() {
   const input = document.getElementById('assistantInput');
   const chat = document.getElementById('chatWindow');
-  if (!input.value.trim()) return;
-
+  if (!input || !input.value.trim()) return;
   const userMsg = document.createElement('div');
   userMsg.className = 'message';
   userMsg.style.background = '#1e3a5f';
   userMsg.style.marginLeft = 'auto';
+  userMsg.style.marginBottom = '8px';
+  userMsg.style.padding = '10px 14px';
+  userMsg.style.borderRadius = '8px';
   userMsg.textContent = input.value;
   chat.appendChild(userMsg);
-
   const reply = document.createElement('div');
   reply.className = 'message system';
-  reply.innerHTML = '<strong>Assistant:</strong> This is a demonstration response. In the full platform, answers will be drawn from stored daily reports, price databases, and competitor records with source citations. Example: "Pulp prices are currently being monitored via the daily automation. Latest available data will appear here with links."<br><span class="demo-label">DEMO RESPONSE</span>';
+  reply.style.background = '#1b314d';
+  reply.style.padding = '10px 14px';
+  reply.style.borderRadius = '8px';
+  reply.style.marginBottom = '8px';
+  reply.innerHTML = '<strong>Assistant:</strong> This is a demonstration response. In the full platform answers are drawn from stored daily reports with sources.<br><span class="demo-label">DEMO RESPONSE</span>';
   chat.appendChild(reply);
-
   input.value = '';
   chat.scrollTop = chat.scrollHeight;
 }
 
-// Global search placeholder
-document.getElementById('globalSearch')?.addEventListener('input', (e) => {
-  console.log('Search:', e.target.value); // Ready for filtering implementation
-});
-
-// Initialize on load
-document.addEventListener('DOMContentLoaded', () => {
-  initCharts();
-});
-
-// Competitor search filter
-document.getElementById('competitorSearch')?.addEventListener('input', (e) => {
-  const term = e.target.value.toLowerCase();
-  document.querySelectorAll('#competitorTable tbody tr').forEach(row => {
-    row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
-  });
-});
+document.addEventListener('DOMContentLoaded', initCharts);
