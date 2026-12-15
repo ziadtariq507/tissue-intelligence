@@ -101,11 +101,23 @@
       <section id="industry" class="section">
         <div class="section-header"><h2>Global Tissue Industry</h2><p>Latest developments and capacity changes</p></div>
         <div class="card">
-          <span class="demo-label">DEMO DATA – Replace with live reports</span>
-          <div class="news-item"><strong>Europe:</strong> Sofidel announces capacity optimisation in Italy and Spain.</div>
-          <div class="news-item"><strong>Turkey:</strong> Hayat Kimya continues expansion of tissue capacity for export.</div>
-          <div class="news-item"><strong>China:</strong> APP and Vinda report stable domestic demand with export focus.</div>
-          <div class="news-item"><strong>UK:</strong> Private-label share remains high; retailers reviewing contracts.</div>
+          <span class="demo-label">DEMO DATA – Replace with live reports & real sources</span>
+          <div class="news-item">
+            <strong>Europe:</strong> Sofidel announces capacity optimisation in Italy and Spain.
+            <br><a href="https://www.sofidel.com" target="_blank" style="color:#3b82f6; font-size:13px;">Source: Sofidel official site →</a>
+          </div>
+          <div class="news-item">
+            <strong>Turkey:</strong> Hayat Kimya continues expansion of tissue capacity for export.
+            <br><a href="https://www.hayat.com.tr" target="_blank" style="color:#3b82f6; font-size:13px;">Source: Hayat Kimya →</a>
+          </div>
+          <div class="news-item">
+            <strong>China:</strong> APP and Vinda report stable domestic demand with export focus.
+            <br><a href="https://www.vinda.com" target="_blank" style="color:#3b82f6; font-size:13px;">Source: Vinda International →</a>
+          </div>
+          <div class="news-item">
+            <strong>UK:</strong> Private-label share remains high; retailers reviewing contracts.
+            <br><a href="#" style="color:#3b82f6; font-size:13px;">Source: Industry reports (demo) →</a>
+          </div>
         </div>
       </section>
 
@@ -151,26 +163,71 @@
 
       <section id="energy" class="section">
         <div class="section-header"><h2>Energy Price Tracker</h2></div>
-        <div class="card"><span class="demo-label">DEMO</span><p>UK NBP, European TTF, wholesale electricity prices impacting manufacturing margins. Updated from daily energy report.</p></div>
+        <div class="card">
+          <span class="demo-label">DEMO – Live data from daily energy report</span>
+          <canvas id="energyChart" style="max-height:300px; margin:16px 0;"></canvas>
+          <table class="data-table">
+            <thead><tr><th>Product</th><th>Market</th><th>Latest (Demo)</th><th>Trend</th></tr></thead>
+            <tbody>
+              <tr><td>UK NBP Gas</td><td>United Kingdom</td><td>85 p/therm</td><td>Stable</td></tr>
+              <tr><td>TTF Gas</td><td>Europe</td><td>€32 / MWh</td><td>Slightly down</td></tr>
+              <tr><td>UK Electricity</td><td>Wholesale</td><td>£75 / MWh</td><td>Monitor</td></tr>
+              <tr><td>German Electricity</td><td>Wholesale</td><td>€85 / MWh</td><td>Monitor</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="shipping" class="section">
         <div class="section-header"><h2>Global Shipping Rate Tracker</h2></div>
-        <div class="card"><span class="demo-label">DEMO</span><p>Port-to-port rates for China→UK, Turkey→UK, Egypt→UK, Brazil→UK and other key routes. From daily shipping report.</p></div>
+        <div class="card">
+          <span class="demo-label">DEMO – From daily shipping report</span>
+          <canvas id="shippingDetailChart" style="max-height:300px; margin:16px 0;"></canvas>
+          <table class="data-table">
+            <thead><tr><th>Route</th><th>40ft FCL (Demo USD)</th><th>Transit</th><th>Trend</th></tr></thead>
+            <tbody>
+              <tr><td>China → UK</td><td>1,850</td><td>32–38 days</td><td>Stable</td></tr>
+              <tr><td>Turkey → UK</td><td>1,680</td><td>12–16 days</td><td>Slightly up</td></tr>
+              <tr><td>Egypt → UK</td><td>1,420</td><td>14–18 days</td><td>Stable</td></tr>
+              <tr><td>Brazil → UK</td><td>2,100</td><td>22–28 days</td><td>Monitor</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="retail" class="section">
         <div class="section-header"><h2>Retail & Supermarket Intelligence</h2></div>
-        <div class="card"><span class="demo-label">DEMO</span><p>UK and European retail pricing, promotions, and private-label tender activity for toilet rolls, kitchen towels, facial tissues and napkins.</p></div>
+        <div class="card">
+          <span class="demo-label">DEMO</span>
+          <table class="data-table">
+            <thead><tr><th>Retailer</th><th>Market</th><th>Activity</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Tesco</td><td>UK</td><td>Private-label review</td><td>Tissue contracts under evaluation</td></tr>
+              <tr><td>Sainsbury’s</td><td>UK</td><td>Promotional activity</td><td>Kitchen towel multi-buys</td></tr>
+              <tr><td>Aldi / Lidl</td><td>UK & Europe</td><td>Price focus</td><td>Strong private-label share</td></tr>
+              <tr><td>Carrefour</td><td>France</td><td>Sustainability push</td><td>Recycled content emphasis</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:12px;"><a href="#" style="color:#3b82f6;">View detailed retail pricing report (demo) →</a></p>
+        </div>
       </section>
 
       <section id="opportunities" class="section">
         <div class="section-header"><h2>Customer & Sales Opportunities</h2></div>
         <div class="card">
           <h3>Business Development Pipeline</h3>
-          <div class="opportunity-item"><strong>Private-label tender</strong> – Major UK retailer reviewing tissue contracts (DEMO)</div>
-          <div class="opportunity-item"><strong>Distributor</strong> – Professional hygiene wholesaler in Germany seeking reliable supply</div>
-          <div class="opportunity-item"><strong>Export</strong> – Growing demand in professional segment in Netherlands & Belgium</div>
+          <div class="opportunity-item">
+            <strong>Private-label tender</strong> – Major UK retailer reviewing tissue contracts
+            <br><a href="#" style="color:#3b82f6; font-size:13px;">View details & notes →</a>
+          </div>
+          <div class="opportunity-item">
+            <strong>Distributor</strong> – Professional hygiene wholesaler in Germany seeking reliable supply
+            <br><a href="#" style="color:#3b82f6; font-size:13px;">View details & notes →</a>
+          </div>
+          <div class="opportunity-item">
+            <strong>Export</strong> – Growing demand in professional segment in Netherlands & Belgium
+            <br><a href="#" style="color:#3b82f6; font-size:13px;">View details & notes →</a>
+          </div>
           <button class="btn-primary">Add Opportunity</button>
           <span class="demo-label">DEMO – Add real opportunities and notes</span>
         </div>
@@ -178,27 +235,80 @@
 
       <section id="uk-europe" class="section">
         <div class="section-header"><h2>UK & European Market Intelligence</h2></div>
-        <div class="card"><p>Focused analysis on core markets: pricing pressure, private-label share, competitor moves, and regulatory changes affecting UK and European tissue manufacturers.</p><span class="demo-label">DEMO</span></div>
+        <div class="card">
+          <span class="demo-label">DEMO</span>
+          <ul style="margin-left:20px; margin-top:10px;">
+            <li>UK private-label share remains above 60% in toilet tissue</li>
+            <li>German market stable with strong WEPA and Sofidel presence</li>
+            <li>Southern Europe seeing capacity rationalisation</li>
+            <li>Professional hygiene segment growing faster than consumer</li>
+            <li>Energy costs still a key margin pressure point across the region</li>
+          </ul>
+          <p style="margin-top:12px;"><a href="#" style="color:#3b82f6;">Full UK & Europe market note (demo) →</a></p>
+        </div>
       </section>
 
       <section id="trade" class="section">
         <div class="section-header"><h2>International Trade & Import Competition</h2></div>
-        <div class="card"><p>Import volumes from Turkey, Egypt, China and other origins into the UK and EU. Opportunities to displace imports with local production.</p><span class="demo-label">DEMO</span></div>
+        <div class="card">
+          <span class="demo-label">DEMO</span>
+          <table class="data-table">
+            <thead><tr><th>Origin</th><th>Destination</th><th>Product</th><th>Trend</th></tr></thead>
+            <tbody>
+              <tr><td>Turkey</td><td>UK / EU</td><td>Jumbo & finished</td><td>Competitive pricing</td></tr>
+              <tr><td>Egypt</td><td>UK</td><td>Parent reels</td><td>Growing volumes</td></tr>
+              <tr><td>China</td><td>UK / EU</td><td>Finished goods</td><td>Monitor quality & freight</td></tr>
+              <tr><td>Indonesia</td><td>Europe</td><td>Jumbo rolls</td><td>Selective</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:12px;">Opportunity: displace imports with reliable UK/European production where service and lead time matter.</p>
+        </div>
       </section>
 
       <section id="technology" class="section">
         <div class="section-header"><h2>Manufacturing Technology & Investments</h2></div>
-        <div class="card"><p>New tissue machine orders (Valmet, ANDRITZ, Toscotec), efficiency upgrades, and capacity investments across Europe and key export origins.</p><span class="demo-label">DEMO</span></div>
+        <div class="card">
+          <span class="demo-label">DEMO</span>
+          <ul style="margin-left:20px; margin-top:10px;">
+            <li>Valmet and ANDRITZ continue to receive European tissue machine orders</li>
+            <li>Energy-efficiency upgrades and rebuilds prioritised over new capacity in Western Europe</li>
+            <li>Toscotec and A.Celli active in Southern Europe and Turkey</li>
+            <li>Focus on higher speeds, lower energy use, and automation</li>
+          </ul>
+          <p style="margin-top:12px;"><a href="https://www.valmet.com" target="_blank" style="color:#3b82f6;">Valmet tissue technology →</a> &nbsp;|&nbsp; <a href="https://www.andritz.com" target="_blank" style="color:#3b82f6;">ANDRITZ →</a></p>
+        </div>
       </section>
 
       <section id="raw-materials" class="section">
         <div class="section-header"><h2>Raw Materials & Packaging</h2></div>
-        <div class="card"><p>Pulp, recovered paper, chemicals, cores, and packaging cost trends and their impact on tissue manufacturing margins.</p><span class="demo-label">DEMO</span></div>
+        <div class="card">
+          <span class="demo-label">DEMO</span>
+          <table class="data-table">
+            <thead><tr><th>Input</th><th>Status</th><th>Impact on Margins</th></tr></thead>
+            <tbody>
+              <tr><td>BHKP / BEK pulp</td><td>Monitor</td><td>High</td></tr>
+              <tr><td>NBSK pulp</td><td>Stable</td><td>Medium</td></tr>
+              <tr><td>Recovered paper</td><td>Tight in places</td><td>Medium</td></tr>
+              <tr><td>Chemicals & starch</td><td>Stable</td><td>Low–Medium</td></tr>
+              <tr><td>Cores & packaging</td><td>Stable</td><td>Low</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="profitability" class="section">
         <div class="section-header"><h2>Profitability & Manufacturing Cost Intelligence</h2></div>
-        <div class="card"><p>Cost stack analysis for toilet rolls, kitchen towels and professional products. Margin pressure from pulp, energy and logistics.</p><span class="demo-label">DEMO</span></div>
+        <div class="card">
+          <span class="demo-label">DEMO</span>
+          <p>Typical cost pressure points for a UK/European tissue manufacturer:</p>
+          <ul style="margin-left:20px; margin-top:10px;">
+            <li><strong>Pulp:</strong> 45–55% of variable cost</li>
+            <li><strong>Energy:</strong> 12–18% (highly sensitive to gas/electricity)</li>
+            <li><strong>Chemicals & packaging:</strong> 8–12%</li>
+            <li><strong>Logistics:</strong> Variable – higher for export or imported pulp</li>
+          </ul>
+          <p style="margin-top:12px;">Lower pulp or energy prices improve margins; higher imported tissue competitiveness pressures selling prices.</p>
+        </div>
       </section>
 
       <section id="news" class="section">
@@ -215,7 +325,11 @@
 
       <section id="historical" class="section">
         <div class="section-header"><h2>Historical Data & Market Trends</h2></div>
-        <div class="card"><p>3-month, 6-month and 12-month views of pulp, energy, shipping and tissue prices for strategic planning.</p><span class="demo-label">DEMO</span></div>
+        <div class="card">
+          <span class="demo-label">DEMO – 3 / 6 / 12 month views</span>
+          <canvas id="historicalChart" style="max-height:320px; margin:16px 0;"></canvas>
+          <p>Select period and product to compare pulp, energy, shipping and tissue price trends over time. Live historical data will populate from stored daily reports.</p>
+        </div>
       </section>
 
       <section id="alerts" class="section">
